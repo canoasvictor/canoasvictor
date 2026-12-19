@@ -1,3 +1,4 @@
+
 # 👨🏻‍💻 Victor Canoas
 
 **`Web & App Developer | Cybersecurity`**
@@ -8,10 +9,10 @@ On my [SOC dashboard](https://canoasvictor.github.io/?lang=en#soc), you can inve
 
 <p align="left">
   <a href="https://canoasvictor.github.io/">
-    <img alt="Portfólio" title="Conheça meus projetos" src="https://img.shields.io/badge/Portf%C3%B3lio-6042BC?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" />
+    <img alt="Portfólio" title="Conheça meus projetos" src="https://img.shields.io/badge/Portf%C3%B3lio-6042BC?style=for-the-badge&logo=githubpages&logoColor=white" />
   </a>
   <a href="https://www.instagram.com/victor.canoas/">
-    <img alt="Instagram" title="Instagram de Victor Canoas" src="https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" />
+    <img alt="Instagram" title="Instagram de Victor Canoas" src="https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white" />
   </a>
 </p>
 
@@ -24,11 +25,13 @@ On my [SOC dashboard](https://canoasvictor.github.io/?lang=en#soc), you can inve
   <img alt="CSS3" title="CSS3" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" /> &nbsp;
   <img alt="JavaScript" title="JavaScript" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" /> &nbsp;
   <img alt="Python" title="Python" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" /> &nbsp;
+  <img alt="Node.js" title="Node.js" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" /> &nbsp;
+  <img alt="Electron" title="Electron" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/electron/electron-original.svg" /> &nbsp;
   <img alt="Git" title="Git" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" />
 </p>
 
 <p align="left">
   <a href="https://github.com/canoasvictor?tab=repositories">
-    <img width="355" alt="Linguagens mais usadas nos repositórios públicos" src="https://github-readme-stats.vercel.app/api/top-langs/?username=canoasvictor&amp;theme=tokyonight&amp;layout=compact&amp;custom_title=Tecnologias&amp;langs_count=9&amp;locale=pt-br&amp;card_width=340" />
+    <img width="355" alt="Linguagens mais usadas nos repositórios públicos" src="https://github-readme-stats.vercel.app/api/top-langs/?username=canoasvictor&theme=tokyonight&layout=compact&custom_title=Tecnologias&langs_count=9&locale=pt-br&card_width=340&cache_seconds=3600" />
   </a>
 </p>
