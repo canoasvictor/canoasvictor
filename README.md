@@ -1,6 +1,6 @@
 # 👨🏻‍💻 Victor Canoas
 
-**`Desenvolvedor Web | Cibersegurança • Blue Team`**
+**`Desenvolvedor Web | Cibersegurança`**
 
 Sou o Victor Canoas, desenvolvedor web e estudante de cibersegurança com foco em **Blue Team**. Gosto de investigar alertas e entender, pelos registros de acesso, o que aconteceu antes de uma sessão suspeita. Para praticar, criei [seis laboratórios interativos](https://canoasvictor.github.io/#projetos) que rodam no navegador.
 
@@ -33,13 +33,8 @@ No meu [painel SOC](https://canoasvictor.github.io/#soc), você pode analisar ev
   <img alt="Git" title="Git" width="32" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" />
 </p>
 
-### 📊 Estatísticas
-
 <p align="left">
-  <a href="https://github.com/canoasvictor?tab=overview">
-    <img width="55%" alt="Estatísticas de Victor Canoas no GitHub" src="https://github-readme-stats.vercel.app/api?username=canoasvictor&amp;show_icons=true&amp;theme=tokyonight&amp;include_all_commits=true&amp;locale=pt-br&amp;custom_title=Estat%C3%ADsticas%20do%20GitHub" />
-  </a>
   <a href="https://github.com/canoasvictor?tab=repositories">
-    <img width="42%" alt="Linguagens mais usadas nos repositórios públicos" src="https://github-readme-stats.vercel.app/api/top-langs/?username=canoasvictor&amp;theme=tokyonight&amp;layout=compact&amp;custom_title=Tecnologias&amp;langs_count=9&amp;locale=pt-br&amp;card_width=340" />
+    <img width="355" alt="Linguagens mais usadas nos repositórios públicos" src="https://github-readme-stats.vercel.app/api/top-langs/?username=canoasvictor&amp;theme=tokyonight&amp;layout=compact&amp;custom_title=Tecnologias&amp;langs_count=9&amp;locale=pt-br&amp;card_width=340" />
   </a>
 </p>
