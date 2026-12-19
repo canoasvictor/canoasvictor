@@ -13,12 +13,6 @@ On my [SOC dashboard](https://canoasvictor.github.io/?lang=en#soc), you can inve
   <a href="https://www.instagram.com/victor.canoas/">
     <img alt="Instagram" title="Instagram de Victor Canoas" src="https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" />
   </a>
-  <a href="https://github.com/canoasvictor?tab=repositories&amp;sort=stargazers">
-    <img alt="Total de estrelas no GitHub" title="Repositórios com mais estrelas" src="https://custom-icon-badges.demolab.com/github/stars/canoasvictor?color=55960c&amp;style=for-the-badge&amp;labelColor=488207&amp;logo=star&amp;label=Estrelas&amp;logoColor=white" />
-  </a>
-  <a href="https://github.com/canoasvictor?tab=followers">
-    <img alt="Seguidores no GitHub" title="Siga meu perfil no GitHub" src="https://custom-icon-badges.demolab.com/github/followers/canoasvictor?color=236ad3&amp;labelColor=1155ba&amp;style=for-the-badge&amp;logo=github&amp;label=Seguidores&amp;logoColor=white" />
-  </a>
 </p>
 
 ---
