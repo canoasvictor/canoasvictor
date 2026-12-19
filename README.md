@@ -1,10 +1,10 @@
 # 👨🏻‍💻 Victor Canoas
 
-**`Desenvolvedor Web | Cibersegurança`**
+**`Web & App Developer | Cybersecurity`**
 
-Sou o Victor Canoas, desenvolvedor web e estudante de cibersegurança com foco em **Blue Team**. Gosto de investigar alertas e entender, pelos registros de acesso, o que aconteceu antes de uma sessão suspeita. Para praticar, criei [seis laboratórios interativos](https://canoasvictor.github.io/#projetos) que rodam no navegador.
+I’m Victor Canoas. I build **websites and apps with a focus on cybersecurity**. As part of my **Blue Team** studies, I analyze access logs to trace the events leading up to suspicious sign-ins. I built [six interactive labs](https://canoasvictor.github.io/?lang=en#projetos) to practice these skills in the browser.
 
-No meu [painel SOC](https://canoasvictor.github.io/#soc), você pode analisar eventos simulados e comparar sua decisão com a minha. Um bom ponto de partida é o [caso do dispositivo novo](https://canoasvictor.github.io/#ir01). Depois de cinco tentativas de login sem sucesso, alguém conseguiu entrar na conta. Que evidência faria você encerrar a sessão?
+On my [SOC dashboard](https://canoasvictor.github.io/?lang=en#soc), you can investigate simulated alerts and compare your decisions with mine. Try the [new device case](https://canoasvictor.github.io/?lang=en#ir01). After five failed attempts, someone signed in from a new device. What evidence would convince you to revoke the session?
 
 <p align="left">
   <a href="https://canoasvictor.github.io/">
