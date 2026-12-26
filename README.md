@@ -32,6 +32,6 @@ On my [SOC dashboard](https://canoasvictor.github.io/?lang=en#soc), you can inve
 
 <p align="left">
   <a href="https://github.com/canoasvictor?tab=repositories">
-    <img width="355" alt="Linguagens mais usadas nos repositórios públicos" src="https://github-readme-stats.vercel.app/api/top-langs/?username=canoasvictor&theme=tokyonight&layout=compact&custom_title=Tecnologias&langs_count=9&locale=pt-br&card_width=340&cache_seconds=3600" />
+    <img width="355" alt="Linguagens mais usadas nos repositórios públicos" src="./assets/linguagens.svg" />
   </a>
 </p>
