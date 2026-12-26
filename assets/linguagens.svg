@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="355" height="155" viewBox="0 0 355 155" role="img" aria-labelledby="title desc">
+<title id="title">Tecnologias</title>
+<desc id="desc">Distribuição de linguagens em bytes nos projetos públicos de canoasvictor, sem forks.</desc>
+<rect x=".5" y=".5" width="354" height="154" rx="9" stroke="#414868" fill="#1a1b27"/>
+<defs><clipPath id="bar"><rect x="21" y="49" width="313" height="9" rx="4.5"/></clipPath></defs>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="21" y="32" fill="#82aaff" font-weight="bold" font-size="17">Tecnologias</text>
+<rect x="21.000" y="49" width="269.590" height="9" fill="#f16a45" clip-path="url(#bar)"/>
+<circle cx="26" cy="80" r="5" fill="#f16a45"/>
+<text x="40" y="84" fill="#c0caf5" font-size="13">HTML</text>
+<text text-anchor="end" x="334" y="84" fill="#82d9ed" font-size="13">86,13%</text>
+<rect x="290.590" y="49" width="35.717" height="9" fill="#f1e05a" clip-path="url(#bar)"/>
+<circle cx="26" cy="104" r="5" fill="#f1e05a"/>
+<text x="40" y="108" fill="#c0caf5" font-size="13">JavaScript</text>
+<text text-anchor="end" x="334" y="108" fill="#82d9ed" font-size="13">11,41%</text>
+<rect x="326.308" y="49" width="7.692" height="9" fill="#a78bfa" clip-path="url(#bar)"/>
+<circle cx="26" cy="128" r="5" fill="#a78bfa"/>
+<text x="40" y="132" fill="#c0caf5" font-size="13">CSS</text>
+<text text-anchor="end" x="334" y="132" fill="#82d9ed" font-size="13">2,46%</text>
+</g>
+</svg>
