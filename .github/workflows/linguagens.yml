@@ -1,0 +1,147 @@
+name: Atualizar linguagens
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linguagens.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-language-card
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Gerar gráfico a partir dos repositórios públicos
+        shell: python
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          import base64
+          import json
+          import os
+          from collections import Counter
+          from html import escape
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          repository = os.environ["GITHUB_REPOSITORY"]
+          owner = repository.split("/")[0]
+          target = f"repos/{repository}/contents/assets/linguagens.svg"
+          headers = {
+              "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "profile-language-card",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+
+
+          def api(path, payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              request = Request("https://api.github.com/" + path, data=data,
+                                headers=headers, method="GET" if data is None else "PUT")
+              if data is not None:
+                  request.add_header("Content-Type", "application/json")
+              with urlopen(request, timeout=25) as response:
+                  return json.load(response)
+
+
+          def languages():
+              totals = Counter()
+              page = 1
+              while True:
+                  repos = api(f"users/{owner}/repos?type=owner&sort=full_name&per_page=100&page={page}")
+                  for repo in repos:
+                      if repo["fork"] or repo["private"] or repo["full_name"].lower() == repository.lower():
+                          continue
+                      totals.update(api(f'repos/{repo["full_name"]}/languages'))
+                  if len(repos) < 100:
+                      break
+                  page += 1
+              if not totals or sum(totals.values()) <= 0:
+                  raise ValueError("No language data. Keeping the last valid card.")
+              return totals
+
+
+          def render(totals):
+              colors = {"HTML": "#f16a45", "JavaScript": "#f1e05a", "CSS": "#a78bfa",
+                        "Python": "#5499d2", "TypeScript": "#4389d9", "Java": "#e69c58",
+                        "C++": "#f472ad", "C#": "#60cd80", "Outras": "#98a2bc"}
+              fallback = ["#36d5b7", "#82aaff", "#ff77ad", "#c0ca72", "#e9996f", "#80d4fc"]
+              rows = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
+              if len(rows) > 9:
+                  rows = rows[:8] + [("Outras", sum(n for _, n in rows[8:]))]
+              total = sum(n for _, n in rows)
+              height = 83 + 24 * len(rows)
+              svg = [
+                  f'<svg xmlns="http://www.w3.org/2000/svg" width="355" height="{height}" viewBox="0 0 355 {height}" role="img" aria-labelledby="title desc">',
+                  '<title id="title">Tecnologias</title>',
+                  '<desc id="desc">Distribuição de linguagens em bytes nos projetos públicos de ' + escape(owner) + ', sem forks.</desc>',
+                  f'<rect x=".5" y=".5" width="354" height="{height-1}" rx="9" stroke="#414868" fill="#1a1b27"/>',
+                  '<defs><clipPath id="bar"><rect x="21" y="49" width="313" height="9" rx="4.5"/></clipPath></defs>',
+                  '<g font-family="DejaVu Sans,Arial,sans-serif">',
+                  '<text x="21" y="32" fill="#82aaff" font-weight="bold" font-size="17">Tecnologias</text>',
+              ]
+              seen = 0
+              for i, (name, count) in enumerate(rows):
+                  color = colors.get(name, fallback[i % len(fallback)])
+                  x = 21 + 313 * seen / total
+                  seen += count
+                  width = 313 * count / total
+                  y = 84 + 24 * i
+                  percent = f"{100 * count / total:.2f}%".replace(".", ",")
+                  label = escape(name if len(name) <= 26 else name[:25] + "…")
+                  svg.extend([
+                      f'<rect x="{x:.3f}" y="49" width="{width:.3f}" height="9" fill="{color}" clip-path="url(#bar)"/>',
+                      f'<circle cx="26" cy="{y-4}" r="5" fill="{color}"/>',
+                      f'<text x="40" y="{y}" fill="#c0caf5" font-size="13">{label}</text>',
+                      f'<text text-anchor="end" x="334" y="{y}" fill="#82d9ed" font-size="13">{percent}</text>',
+                  ])
+              return "\n".join(svg + ["</g>", "</svg>", ""])
+
+
+          def main():
+              # First run can start with just this workflow and the original profile README.
+              readme_path = f"repos/{repository}/contents/README.md"
+              readme = api(readme_path)
+              before = base64.b64decode(readme["content"]).decode("utf-8")
+              old = 'https://github-readme-stats.vercel.app/api/top-langs/?username=canoasvictor&theme=tokyonight&layout=compact&custom_title=Tecnologias&langs_count=9&locale=pt-br&card_width=340&cache_seconds=3600'
+              new = "./assets/linguagens.svg"
+              if new not in before and before.count('src="' + old + '"') != 1:
+                  raise ValueError("The README changed. Check the image URL before updating.")
+              # Keep a previously generated chart if any public repository query fails.
+              try:
+                  current = api(target)
+              except HTTPError as exc:
+                  if exc.code != 404:
+                      raise
+                  current = None
+              card = render(languages()).encode()
+              if current is None or base64.b64decode(current["content"]) != card:
+                  change = {"content": base64.b64encode(card).decode(),
+                            "message": "Refresh public language statistics"}
+                  if current is not None:
+                      change["sha"] = current["sha"]
+                  api(target, change)
+                  print("Updated assets/linguagens.svg")
+              else:
+                  print("Language card already up to date.")
+
+              # Only migrate the exact old image once, after the new SVG is safely on GitHub.
+              if new not in before and os.environ.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch"):
+                  after = before.replace('src="' + old + '"', 'src="' + new + '"', 1)
+                  api(readme_path, {"sha": readme["sha"],
+                                    "content": base64.b64encode(after.encode()).decode(),
+                                    "message": "Use repository-hosted language chart on profile"})
+                  print("Updated the language image URL in README.md")
+
+
+          if __name__ == "__main__":
+              main()
